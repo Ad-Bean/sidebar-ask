@@ -113,13 +113,16 @@ function hideFallback() {
 const REASON_KEY = {
   'signed-out': 'noticeSignIn',
   'no-input': 'noticeNoInput',
+  'no-file-input': 'noticeNoFileInput',
+  'capture-failed': 'noticeCaptureFailed',
+  'not-consumed': 'noticeNotConsumed',
   failed: 'noticeFailed'
 };
 
 function showNotice(reason) {
   // "signed out" is the more precise diagnosis; don't let a later generic
-  // "no input box" overwrite it.
-  if (noticeReason === 'signed-out' && reason === 'no-input') return;
+  // "nothing found" overwrite it.
+  if (noticeReason === 'signed-out' && (reason === 'no-input' || reason === 'no-file-input')) return;
 
   noticeReason = reason;
   noticeText.textContent = t(REASON_KEY[reason] || 'noticeFailed', 'Couldn’t place the text');
@@ -149,6 +152,9 @@ function renderDiag(diag) {
     push('  matches', String(diag.primaryCount ?? '?'));
     push('textareas', String(diag.textareaCount ?? '?'));
     push('  visible', String(diag.visibleCount ?? '?'));
+    push('file inputs', String(diag.fileInputs ?? '?'));
+    if (diag.accepts && diag.accepts.length) push('  accept', String(diag.accepts[0]).slice(0, 60));
+    if (diag.captureError) push('capture', diag.captureError);
   } else {
     push('frame info', 'unavailable — no response from the page');
   }
@@ -187,6 +193,29 @@ window.addEventListener('message', (ev) => {
     } else {
       showNotice('failed');
     }
+    return;
+  }
+
+  if (d.type === 'file-stalled') {
+    lastDiag = d.diag || lastDiag;
+    showNotice(d.reason);
+    return;
+  }
+
+  if (d.type === 'file-result') {
+    lastDiag = d.diag || lastDiag;
+    if (!d.ok) {
+      showNotice(d.reason || 'failed');
+      return;
+    }
+    // Placed in the picker, but the page never cleared it — most likely its
+    // handler filtered the type out. Say so instead of pretending it worked.
+    if (d.consumed === false) {
+      showNotice('not-consumed');
+      return;
+    }
+    hideNotice();
+    flash();
   }
 });
 
