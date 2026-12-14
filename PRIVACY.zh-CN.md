@@ -13,8 +13,9 @@
 **读什么、什么时候读。**
 
 - 默认情况下内容脚本只跑在 `chat.deepseek.com`，唯一动作是把你右键选中的文字写进该页面的输入框。
-- **只有**当你主动点「把网页 HTML 发给 DeepSeek」时，扩展才会读取当前标签页的 DOM 一次，清洗后作为 `.html` 文件放入输入框。
-- 这份标记只留在你机器上。扩展不会把它上传到任何地方；只有你自己按 Enter，它才会到达 DeepSeek。
+- **只有**当你主动点「把整页 HTML 发给 DeepSeek」时，扩展才会读取当前标签页的 DOM 一次，清洗后作为 `.html` 文件放入输入框。
+- 点「点选要发送的元素」时，扩展会在你悬停时勾勒元素轮廓、等你点击。点击那一刻记录：该元素的标记、对应 CSS 选择器、尺寸与位置，以及少量计算样式（`position`、`display`、`z-index`、`overflow`、`opacity`、`visibility`）。按 `Esc` 则不记录任何东西。
+- 以上内容都留在你机器上。扩展不会把它上传到任何地方；只有你自己按 Enter，它才会到达 DeepSeek。
 
 **本地存了什么。** 浏览器扩展存储里会短暂保存两条：待处理文本（`dsPending`）和待附加的 HTML 快照（`dsPendingFile`）。交给页面后立即删除，最长 2 分钟自动过期。除此之外不保存任何内容。
 
@@ -23,10 +24,10 @@
 | 权限 | 用途 |
 |---|---|
 | `sidePanel` | 显示侧边栏 |
-| `contextMenus` | 提供「问 DeepSeek」与「把网页 HTML 发给 DeepSeek」菜单项 |
+| `contextMenus` | 提供「问 DeepSeek」「把整页 HTML 发给 DeepSeek」「点选要发送的元素」菜单项 |
 | `storage` | 在右键与侧边栏之间传递选中的文字或 HTML 快照 |
 | `declarativeNetRequestWithHostAccess` | 移除 `chat.deepseek.com` 子框架响应里的 `X-Frame-Options` / CSP，否则该站点无法被内嵌。规则限定为本扩展自身的 ID |
-| `scripting` | 仅在你点 HTML 菜单项时，读取当前标签页的标记 |
+| `scripting` | 仅在你点这些菜单项时，读取当前标签页的标记或运行元素选取器 |
 | `activeTab` | 在你点击菜单的那一刻，把访问权授予这一个标签页。扩展对任何站点都没有常驻访问权限，未申请 `<all_urls>` |
 | `host_permissions: chat.deepseek.com` | 把脚本注入与响应头修改限定在这一个站点 |
 
