@@ -81,18 +81,6 @@
     "message": "关闭",
     "description": "关闭诊断浮层。"
   },
-  "menuHtmlParent": {
-    "message": "把网页 HTML 发给 DeepSeek",
-    "description": "抓取页面标记结构的子菜单。"
-  },
-  "menuHtmlPage": {
-    "message": "整个页面",
-    "description": "抓取渲染后的完整文档。"
-  },
-  "menuHtmlSel": {
-    "message": "选中的元素",
-    "description": "只抓取选区所在的元素。"
-  },
   "noticeNoFileInput": {
     "message": "没找到上传入口",
     "description": "页面上没有可用的文件输入框。"
@@ -104,5 +92,17 @@
   "noticeNotConsumed": {
     "message": "已放入，但页面未确认接收",
     "description": "文件已塞进选择框，但页面没有取走它。"
+  },
+  "menuPage": {
+    "message": "把整页 HTML 发给 DeepSeek",
+    "description": "扁平菜单项：抓取渲染后的完整文档。"
+  },
+  "menuPick": {
+    "message": "点选要发送的元素",
+    "description": "扁平菜单项：进入元素选取模式。"
+  },
+  "pickerHint": {
+    "message": "点击页面上的元素 · Esc 取消",
+    "description": "元素选取模式激活时显示的提示条。"
   }
 }

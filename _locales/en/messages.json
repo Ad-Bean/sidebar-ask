@@ -81,18 +81,6 @@
     "message": "Close",
     "description": "Closes the diagnostics overlay."
   },
-  "menuHtmlParent": {
-    "message": "Send HTML to DeepSeek",
-    "description": "Submenu that captures page markup."
-  },
-  "menuHtmlPage": {
-    "message": "Whole page",
-    "description": "Capture the entire rendered document."
-  },
-  "menuHtmlSel": {
-    "message": "Selected element",
-    "description": "Capture only the element containing the selection."
-  },
   "noticeNoFileInput": {
     "message": "Upload box not found",
     "description": "The page has no file input to attach to."
@@ -104,5 +92,17 @@
   "noticeNotConsumed": {
     "message": "Attached, but the page didn’t confirm it",
     "description": "The file was placed in the picker but the page never took it."
+  },
+  "menuPage": {
+    "message": "Send page HTML to DeepSeek",
+    "description": "Flat menu item: capture the whole rendered document."
+  },
+  "menuPick": {
+    "message": "Pick element to send",
+    "description": "Flat menu item: enter the element picker."
+  },
+  "pickerHint": {
+    "message": "Click an element · Esc to cancel",
+    "description": "Status bar shown while the element picker is active."
   }
 }
