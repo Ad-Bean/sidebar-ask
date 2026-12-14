@@ -31,14 +31,22 @@ You may need to sign in once inside the sidebar — see [Notes](#notes).
 | Click the toolbar icon | Toggle the sidebar |
 | Select text → right-click → **Ask DeepSeek about “…”** | Text is written into the input box, focused, caret at the end |
 | The input box already has a draft | Appended, not overwritten |
-| Right-click an empty area → **Open sidebar** | Opens only, carries no text |
+| Right-click → **Send HTML to DeepSeek** → **Whole page** | The page's cleaned-up markup is attached as a `.html` file |
+| Select part of the page first → **Send HTML to DeepSeek** → **Selected element** | Only that element's markup is attached |
+| Right-click an empty area → **Open sidebar** | Opens only, carries nothing |
 
 It never sends for you. Sending spends quota and can't be undone — press Enter yourself.
+
+The HTML capture is for working out why a page behaves the way it does: which
+script injects an ad, which selector hides a block, what a component's markup
+looks like before writing a userscript. Both the text and the file land in the
+composer; you decide whether to send.
 
 ## Notes
 
 - **Sign in once.** Browsers partition storage for third-party sites embedded in extension pages, so a login from a normal tab may not carry over.
-- **Response headers are stripped for embedding.** `chat.deepseek.com` sends `frame-ancestors 'none'`, so `rules.json` removes `X-Frame-Options` and CSP from its sub-frame responses. The rule is scoped to that domain, but it applies whenever any page frames it.
+- **Response headers are stripped for embedding.** `chat.deepseek.com` sends `frame-ancestors 'none'`, so `rules.json` removes `X-Frame-Options` and CSP from its sub-frame responses. The rule is scoped to this extension's own ID, so other pages framing DeepSeek are unaffected.
+- **HTML captures are cleaned, not raw.** Inline script bodies, `data:` payloads, comments and SVG geometry are stripped; `<script src>` is kept as a breadcrumb, and the file is capped at 2 MB (heavy pages are trimmed in stages first).
 - **Text waits up to 2 minutes** while signed out — the sign-in page has no input box. It lands in the box once you're through.
 - **No styling is injected** into the site.
 - **If the site refuses to embed,** the panel offers a separate window, where it loads as a top-level page.
